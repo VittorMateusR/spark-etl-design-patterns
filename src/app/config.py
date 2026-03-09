@@ -6,9 +6,10 @@ class PipelineConfig:
     ORDERS_PATH      = "/opt/bitnami/spark/storage/kafka/orders/01JS4W5A7XY65S9Z69BY51BEJ4.jsonl"
     DRIVERS_PATH     = "/opt/bitnami/spark/storage/postgres/drivers/01JS4W5A74BK7P4BPTJV1D3MHA.jsonl"
 
-    OUTPUT_BASE            = "/tmp/spark-output"
-    RESTAURANTS_OUTPUT     = f"{OUTPUT_BASE}/restaurants_analysis"
+    OUTPUT_BASE            = "/opt/bitnami/spark/output"
     ORDERS_OUTPUT          = f"{OUTPUT_BASE}/orders_analysis"
+    RESTAURANTS_OUTPUT     = f"{OUTPUT_BASE}/restaurants_analysis"
+    
 
     APP_NAME     = "Spark ETL Design Patterns"
     SPARK_MASTER = "spark://etl-spark-master:7077"

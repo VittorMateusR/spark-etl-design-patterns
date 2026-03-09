@@ -5,6 +5,7 @@ from app.core.session import SparkSessionManager
 from app.core.pipeline import BasePipeline
 from app.etl.factory import ETLFactory
 from app.config import PipelineConfig
+from app.etl.loaders import ParquetLoader
 from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -46,16 +47,8 @@ class UberEatsPipeline(BasePipeline):
         }
 
     def load(self, data: dict) -> None:
-        restaurant_loader = ETLFactory.create_loader(
-            "parquet",
-            PipelineConfig.RESTAURANTS_OUTPUT,
-            partition_by=["cuisine_type"]
-        )
-        order_loader = ETLFactory.create_loader(
-            "parquet",
-            PipelineConfig.ORDERS_OUTPUT,
-            partition_by=["year", "month"]
-        )
+        restaurant_loader = ParquetLoader(path=PipelineConfig.RESTAURANTS_OUTPUT)
+        order_loader = ParquetLoader(path=PipelineConfig.ORDERS_OUTPUT)
 
         restaurant_loader.load(data["restaurants"])
         order_loader.load(data["orders"])
